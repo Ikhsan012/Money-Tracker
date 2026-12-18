@@ -1,8 +1,9 @@
 ---
-
+import { Matematika } from '../js/functionAritmatika.js'
 import { supabase } from '../js/supabase.js'
 const { data, error } = await supabase.from('data_uang').select('*')
-console.log(data[0].uang_input)
+const tambah = await Matematika('kali', data[0].uang_input, data[0].uang_out)
+console.log(tambah)
 ---
 
 <html lang="en">
@@ -16,6 +17,6 @@ console.log(data[0].uang_input)
 	</head>
 	<body>
     <h1>Astro</h1>
-    <h2>{data[0].uang_input * data[0].uang_out}</h2>
+    <h2>{tambah}</h2>
 	</body>
 </html>
