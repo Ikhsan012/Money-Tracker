@@ -1,9 +1,11 @@
 ---
 import { Matematika } from '../js/functionAritmatika.js'
+import { NetCashFlow } from '../js/functionEkonom.js'
 import { supabase } from '../js/supabase.js'
 const { data, error } = await supabase.from('data_uang').select('*')
 const tambah = await Matematika('kali', data[0].uang_input, data[0].uang_out)
-console.log(tambah)
+const netcash = await NetCashFlow(200000, 10000)
+console.log(netcash)
 ---
 
 <html lang="en">
